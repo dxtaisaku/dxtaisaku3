@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>JA共済アプリ ダウンロード</title>
+  <script>
+    window.onload = function() {
+      var ua = navigator.userAgent.toLowerCase();
+      if (/iphone|ipad|ipod/.test(ua)) {
+        // iOS の場合
+        window.location.href = "https://link.api.ja-kyosai.or.jp/contents/jakyosaiapp_link/ios.html";
+      } else if (/android/.test(ua)) {
+        // Android の場合
+        window.location.href = "https://api.ja-kyosai.or.jp/contents/jakyosaiapp_link/android.html";
+      } else {
+        // それ以外（PC など）は案内ページに残す or 両方のリンクを表示
+        document.body.innerHTML = `
+          <h2>このリンクはスマートフォン専用です</h2>
+          <p>以下からご利用ください：</p>
+          <ul>
+            <li><a href="https://link.api.ja-kyosai.or.jp/contents/jakyosaiapp_link/ios.html">iOS はこちら</a></li>
+            <li><a href="https://api.ja-kyosai.or.jp/contents/jakyosaiapp_link/android.html">Android はこちら</a></li>
+          </ul>
+        `;
+      }
+    }
+  </script>
+</head>
+<body>
+  <p>自動的にアプリページへ移動します。移動しない場合は以下から選択してください。</p>
+  <ul>
+    <li><a href="https://link.api.ja-kyosai.or.jp/contents/jakyosaiapp_link/ios.html">iOS はこちら</a></li>
+    <li><a href="https://api.ja-kyosai.or.jp/contents/jakyosaiapp_link/android.html">Android はこちら</a></li>
+  </ul>
+</body>
+</html>
